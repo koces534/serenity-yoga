@@ -1,0 +1,5 @@
+{"name":"Alice Smith","email":"alice@example.com","passwordHash":"$2b$12$jh/Nym4g2OQcmFNmkW1pweeKxYrUZ0tOSFFlo/Jwam7pkDmWOT4Q6","role":"student","_id":"1ekHUALYZcHyHNEB"}
+{"name":"Bob Jones","email":"bob@example.com","passwordHash":"$2b$12$9kL/gbcVVEg3IcXQkn9e8OihKW5Levs.IwU/uWJqJXxENzj1ArmSq","role":"student","_id":"49skAZ4eRulsNJeu"}
+{"name":"Admin Organiser","email":"admin@yoga.com","passwordHash":"$2b$12$1tDaFLu1Eulu7aC/5w.ODOnDNX450vc0Sx.jHfeStZEE/jAbGCfyC","role":"organiser","_id":"GOiwkYclvYwYaesr"}
+{"$$indexCreated":{"fieldName":"email","unique":true,"sparse":false}}
+{"$$indexCreated":{"fieldName":"email","unique":true}}

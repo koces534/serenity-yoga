@@ -1,0 +1,82 @@
+{{> head}}
+{{> header}}
+<div class="wrap">
+  <div class="breadcrumb"><a href="/">Home</a><span><a href="/courses">Courses</a></span><span>{{course.title}}</span></div>
+
+  <div class="detail-grid">
+    <div>
+      <h1 style="font-size:2rem;font-weight:700;margin-bottom:0.5rem">{{course.title}}</h1>
+      <div class="detail-meta">
+        <span class="badge badge-sage">{{course.levelLabel}}</span>
+        <span class="badge badge-warn">{{course.typeLabel}}</span>
+        {{#course.allowDropIn}}<span class="badge badge-success">Drop-in available</span>{{/course.allowDropIn}}
+      </div>
+      <p class="detail-body">{{course.description}}</p>
+
+      {{#alreadyBooked}}
+      <div class="alert alert-success">You are already enrolled in this course.</div>
+      {{/alreadyBooked}}
+
+      {{^alreadyBooked}}
+      {{#user}}
+      <div class="info-box" style="margin-bottom:1.5rem">
+        <h3>Book the Full Course</h3>
+        <p style="font-size:0.9rem;color:var(--muted);margin-bottom:1rem">Reserve your place across all {{course.sessionsCount}} sessions at once.</p>
+        <form method="post" action="/courses/{{course.id}}/book">
+          <button class="btn btn-primary" type="submit">Enrol in Course</button>
+        </form>
+      </div>
+      {{/user}}
+      {{^user}}
+      <div class="alert alert-info"><a href="/login">Sign in</a> or <a href="/register">create an account</a> to book this course.</div>
+      {{/user}}
+      {{/alreadyBooked}}
+
+      <h2 style="font-size:1.2rem;margin-bottom:1rem">Session Schedule</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date &amp; Time</th><th>End</th><th>Location</th><th>Spaces</th>{{#course.allowDropIn}}<th>Book</th>{{/course.allowDropIn}}</tr></thead>
+          <tbody>
+            {{#sessions}}
+            <tr>
+              <td>{{start}}</td>
+              <td>{{end}}</td>
+              <td>{{location}}</td>
+              <td>
+                {{#isFull}}<span class="badge badge-danger">Full</span>{{/isFull}}
+                {{^isFull}}<span class="badge badge-success">{{remaining}} left</span>{{/isFull}}
+              </td>
+              {{#../course.allowDropIn}}
+              <td>
+                {{#user}}
+                <form method="post" action="/sessions/{{id}}/book">
+                  <button class="btn btn-sm btn-outline" type="submit" {{#isFull}}disabled{{/isFull}}>Drop-in</button>
+                </form>
+                {{/user}}
+                {{^user}}<a href="/login" class="btn btn-sm btn-outline">Sign in</a>{{/user}}
+              </td>
+              {{/../course.allowDropIn}}
+            </tr>
+            {{/sessions}}
+            {{^sessions}}<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:1.5rem">No sessions scheduled yet.</td></tr>{{/sessions}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <aside>
+      <div class="info-box">
+        <h3>Course Details</h3>
+        <dl class="kv">
+          <dt>Instructor</dt><dd>{{course.instructorName}}</dd>
+          <dt>Location</dt><dd>{{course.location}}</dd>
+          <dt>Price</dt><dd>{{course.price}}</dd>
+          <dt>Start Date</dt><dd>{{course.startDate}}</dd>
+          <dt>End Date</dt><dd>{{course.endDate}}</dd>
+          <dt>Sessions</dt><dd>{{course.sessionsCount}}</dd>
+        </dl>
+      </div>
+    </aside>
+  </div>
+</div>
+{{> footer}}

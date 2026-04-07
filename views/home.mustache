@@ -1,0 +1,77 @@
+{{> head}}
+{{> header}}
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Find Your Balance</h1>
+    <p>Expert-led yoga and mindfulness classes for every level. Join our community and transform your practice.</p>
+    <div class="hero-btns">
+      <a href="/courses" class="btn btn-white">Browse Courses</a>
+      {{^user}}<a href="/register" class="btn btn-outline" style="border-color:white;color:white">Join Free</a>{{/user}}
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div style="margin: 2.5rem 0 1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+    <h2 style="font-size:1.6rem; font-weight:700">Upcoming Courses</h2>
+    <a href="/courses" class="btn btn-outline btn-sm">View All</a>
+  </div>
+
+  {{#courses}}
+  <div class="cards">
+  {{/courses}}
+  {{^courses}}<p style="color:var(--muted);margin:2rem 0">No courses available yet. Check back soon!</p>{{/courses}}
+
+  {{#courses}}
+  <article class="card">
+    <div>
+      <div class="card-meta">
+        <span class="badge badge-sage">{{levelLabel}}</span>
+        <span class="badge badge-warn">{{typeLabel}}</span>
+        {{#allowDropIn}}<span class="badge badge-success">Drop-in OK</span>{{/allowDropIn}}
+      </div>
+      <h3 class="card-title">{{title}}</h3>
+      <p class="card-desc">{{description}}</p>
+      <p style="font-size:0.85rem;color:var(--muted)"><i class="fa-regular fa-calendar" style="width:14px"></i> {{startDate}} – {{endDate}}</p>
+      <p style="font-size:0.85rem;color:var(--muted)"><i class="fa-solid fa-location-dot" style="width:14px"></i> {{location}}</p>
+      <p style="font-size:0.85rem;color:var(--muted)"><i class="fa-solid fa-tag" style="width:14px"></i> {{price}} &nbsp;·&nbsp; {{sessionsCount}} sessions</p>
+    </div>
+    <div class="card-footer">
+      <span style="font-size:0.82rem;color:var(--muted)">Next: {{nextSession}}</span>
+      <a href="/courses/{{id}}" class="btn btn-primary btn-sm">View &amp; Book</a>
+    </div>
+  </article>
+  {{/courses}}
+
+  {{#courses}}</div>{{/courses}}
+
+  <section style="background:var(--warm);border-radius:var(--radius);padding:2.5rem;margin:3rem 0;text-align:center">
+    <h2 style="margin-bottom:0.5rem">Why Choose Serenity?</h2>
+    <p style="color:var(--muted);max-width:600px;margin:0 auto 2rem">We offer a welcoming space for practitioners of all abilities, with expert instructors and flexible booking options.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.5rem;text-align:center">
+      <div>
+        <div style="font-size:2rem;margin-bottom:0.5rem;color:var(--sage)"><i class="fa-solid fa-leaf"></i></div>
+        <strong>All Levels</strong>
+        <p style="font-size:0.9rem;color:var(--muted)">Beginner to advanced</p>
+      </div>
+      <div>
+        <div style="font-size:2rem;margin-bottom:0.5rem;color:var(--sage)"><i class="fa-regular fa-calendar"></i></div>
+        <strong>Flexible</strong>
+        <p style="font-size:0.9rem;color:var(--muted)">Weekly &amp; weekend options</p>
+      </div>
+      <div>
+        <div style="font-size:2rem;margin-bottom:0.5rem;color:var(--sage)"><i class="fa-solid fa-person-walking"></i></div>
+        <strong>Expert Instructors</strong>
+        <p style="font-size:0.9rem;color:var(--muted)">Qualified &amp; experienced</p>
+      </div>
+      <div>
+        <div style="font-size:2rem;margin-bottom:0.5rem;color:var(--sage)"><i class="fa-solid fa-heart"></i></div>
+        <strong>Community</strong>
+        <p style="font-size:0.9rem;color:var(--muted)">Welcoming &amp; supportive</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+{{> footer}}

@@ -1,0 +1,20 @@
+{{> head}}
+{{> header}}
+<div class="wrap" style="padding:3rem 0">
+  <div class="form-card">
+    <h1 style="font-size:1.6rem;margin-bottom:0.25rem">Create your account</h1>
+    <p style="color:var(--muted);margin-bottom:1.5rem">Join Serenity Yoga Studio</p>
+    {{#error}}<div class="alert alert-error" role="alert">{{error}}</div>{{/error}}
+    <form method="post" action="/register">
+      <div class="field"><label for="name">Full name</label><input id="name" type="text" name="name" required autocomplete="name" /></div>
+      <div class="field"><label for="email">Email address</label><input id="email" type="email" name="email" required autocomplete="email" /></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" name="password" required autocomplete="new-password" /><p class="field-hint">At least 8 characters</p></div>
+      <div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" name="confirmPassword" required autocomplete="new-password" /></div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Create Account</button>
+        <span style="font-size:0.9rem;color:var(--muted)">Have an account? <a href="/login">Sign in</a></span>
+      </div>
+    </form>
+  </div>
+</div>
+{{> footer}}

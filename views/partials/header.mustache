@@ -1,0 +1,24 @@
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="site-logo"><i class="fa-solid fa-spa"></i> Serenity Yoga</a>
+    <nav class="site-nav">
+      <a href="/courses">Courses</a>
+      {{#user}}
+        <a href="/my-bookings">My Bookings</a>
+        <span class="nav-divider"></span>
+        {{#isOrganiser}}
+          <a href="/organiser">Organiser</a>
+        {{/isOrganiser}}
+        <span style="font-size:0.9rem;color:var(--muted);padding:0 0.4rem">{{user.name}}</span>
+        <form method="post" action="/logout" style="display:inline">
+          <button type="submit" class="btn btn-sm btn-outline">Sign Out</button>
+        </form>
+      {{/user}}
+      {{^user}}
+        <a href="/login">Sign In</a>
+        <a href="/register" class="btn btn-sm btn-primary btn-nav">Join Free</a>
+      {{/user}}
+    </nav>
+  </div>
+</header>
+<main>

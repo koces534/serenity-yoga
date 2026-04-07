@@ -1,0 +1,42 @@
+{{> head}}
+{{> header}}
+<div class="wrap">
+  <div class="section-head">
+    <h1>Organiser Dashboard</h1>
+    <span style="color:var(--muted);font-size:0.9rem">Welcome back, {{user.name}}</span>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number">{{stats.courses}}</div>
+      <div class="stat-label">Total Courses</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">{{stats.students}}</div>
+      <div class="stat-label">Registered Students</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">{{stats.organisers}}</div>
+      <div class="stat-label">Organisers</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem">
+    <a href="/organiser/courses" class="card" style="text-decoration:none;color:inherit">
+      <div style="font-size:2rem;margin-bottom:0.75rem">📚</div>
+      <h3 style="margin-bottom:0.35rem">Manage Courses</h3>
+      <p style="color:var(--muted);font-size:0.9rem">Add, edit or delete courses and their sessions.</p>
+    </a>
+    <a href="/organiser/users" class="card" style="text-decoration:none;color:inherit">
+      <div style="font-size:2rem;margin-bottom:0.75rem">👥</div>
+      <h3 style="margin-bottom:0.35rem">Manage Users</h3>
+      <p style="color:var(--muted);font-size:0.9rem">View students, add organisers and remove users.</p>
+    </a>
+    <a href="/courses" class="card" style="text-decoration:none;color:inherit">
+      <div style="font-size:2rem;margin-bottom:0.75rem">🌐</div>
+      <h3 style="margin-bottom:0.35rem">View Public Site</h3>
+      <p style="color:var(--muted);font-size:0.9rem">See the site as a student would.</p>
+    </a>
+  </div>
+</div>
+{{> footer}}

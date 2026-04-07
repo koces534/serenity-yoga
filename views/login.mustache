@@ -1,0 +1,19 @@
+{{> head}}
+{{> header}}
+<div class="wrap" style="padding:3rem 0">
+  <div class="form-card">
+    <h1 style="font-size:1.6rem;margin-bottom:0.25rem">Welcome back</h1>
+    <p style="color:var(--muted);margin-bottom:1.5rem">Sign in to your account</p>
+    {{#error}}<div class="alert alert-error" role="alert">{{error}}</div>{{/error}}
+    <form method="post" action="/login">
+      <input type="hidden" name="next" value="{{next}}">
+      <div class="field"><label for="email">Email address</label><input id="email" type="email" name="email" required autocomplete="email" /></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" name="password" required autocomplete="current-password" /></div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Sign In</button>
+        <span style="font-size:0.9rem;color:var(--muted)">No account? <a href="/register">Register free</a></span>
+      </div>
+    </form>
+  </div>
+</div>
+{{> footer}}

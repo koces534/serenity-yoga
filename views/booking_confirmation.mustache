@@ -1,0 +1,22 @@
+{{> head}}
+{{> header}}
+<div class="wrap">
+  <div class="confirm-box">
+    {{#booking.isConfirmed}}<div class="confirm-icon">✅</div><h1 class="status-confirmed">You're Booked!</h1>{{/booking.isConfirmed}}
+    {{#booking.isWaitlisted}}<div class="confirm-icon">⏳</div><h1 class="status-waitlisted">Added to Waitlist</h1>{{/booking.isWaitlisted}}
+    <p style="color:var(--muted);margin:0.75rem 0 1.5rem">
+      {{#booking.isConfirmed}}Your place is confirmed for <strong>{{courseTitle}}</strong>.{{/booking.isConfirmed}}
+      {{#booking.isWaitlisted}}You are on the waitlist for <strong>{{courseTitle}}</strong>. We'll notify you if a place becomes available.{{/booking.isWaitlisted}}
+    </p>
+    <dl class="kv" style="text-align:left;margin-bottom:1.5rem">
+      <dt>Booking ID</dt><dd style="font-family:monospace;font-size:0.85rem">{{booking.id}}</dd>
+      <dt>Type</dt><dd>{{booking.type}}</dd>
+      <dt>Booked on</dt><dd>{{booking.createdAt}}</dd>
+    </dl>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap">
+      <a href="/my-bookings" class="btn btn-primary">My Bookings</a>
+      <a href="/courses" class="btn btn-outline">More Courses</a>
+    </div>
+  </div>
+</div>
+{{> footer}}

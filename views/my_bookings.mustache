@@ -1,0 +1,32 @@
+{{> head}}
+{{> header}}
+<div class="wrap">
+  <h1 class="page-title">My Bookings</h1>
+  {{#bookings}}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Course</th><th>Type</th><th>Status</th><th>Booked On</th><th></th></tr></thead>
+      <tbody>
+  {{/bookings}}
+  {{^bookings}}<p style="color:var(--muted)">You have no bookings yet. <a href="/courses">Browse courses →</a></p>{{/bookings}}
+
+  {{#bookings}}
+        <tr>
+          <td><a href="/courses/{{courseId}}">{{courseTitle}}</a></td>
+          <td>{{type}}</td>
+          <td>
+            {{#isConfirmed}}<span class="badge badge-success">Confirmed</span>{{/isConfirmed}}
+            {{#isWaitlisted}}<span class="badge badge-warn">Waitlisted</span>{{/isWaitlisted}}
+            {{#isCancelled}}<span class="badge badge-danger">Cancelled</span>{{/isCancelled}}
+          </td>
+          <td>{{createdAt}}</td>
+          <td><a href="/bookings/{{id}}" class="btn btn-sm btn-outline">Details</a></td>
+        </tr>
+  {{/bookings}}
+  {{#bookings}}
+      </tbody>
+    </table>
+  </div>
+  {{/bookings}}
+</div>
+{{> footer}}

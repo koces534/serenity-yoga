@@ -1,0 +1,35 @@
+{{> head}}
+{{> header}}
+<div class="wrap">
+  <div class="breadcrumb"><a href="/organiser">Dashboard</a><span><a href="/organiser/users">Users</a></span><span>Add Organiser</span></div>
+  <h1 class="page-title">Add Organiser</h1>
+
+  {{#errors}}
+  <div class="alert alert-error" role="alert">
+    <ul>{{#errors}}<li>{{.}}</li>{{/errors}}</ul>
+  </div>
+  {{/errors}}
+
+  <div class="form-card">
+    <form method="post" action="/organiser/users/add-organiser">
+      <div class="field">
+        <label for="name">Full Name *</label>
+        <input id="name" type="text" name="name" value="{{values.name}}" required />
+      </div>
+      <div class="field">
+        <label for="email">Email Address *</label>
+        <input id="email" type="email" name="email" value="{{values.email}}" required />
+      </div>
+      <div class="field">
+        <label for="password">Password *</label>
+        <input id="password" type="password" name="password" required />
+        <p class="field-hint">At least 8 characters</p>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Add Organiser</button>
+        <a href="/organiser/users" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{{> footer}}

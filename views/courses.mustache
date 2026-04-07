@@ -1,0 +1,80 @@
+{{> head}}
+{{> header}}
+<div class="wrap">
+  <div class="section-head">
+    <h1>All Courses</h1>
+    <span style="color:var(--muted);font-size:0.9rem">{{pagination.total}} course(s) found</span>
+  </div>
+
+  <form method="get" action="/courses" style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:2rem">
+    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:flex-end">
+      <div class="field" style="margin:0;flex:1;min-width:160px">
+        <label>Level</label>
+        <select name="level">
+          <option value="">Any level</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </div>
+      <div class="field" style="margin:0;flex:1;min-width:160px">
+        <label>Type</label>
+        <select name="type">
+          <option value="">Any type</option>
+          <option value="WEEKLY_BLOCK">Weekly Block</option>
+          <option value="WEEKEND_WORKSHOP">Weekend Workshop</option>
+        </select>
+      </div>
+      <div class="field" style="margin:0;flex:1;min-width:160px">
+        <label>Drop-in</label>
+        <select name="dropin">
+          <option value="">Any</option>
+          <option value="yes">Drop-in available</option>
+          <option value="no">Course only</option>
+        </select>
+      </div>
+      <div class="field" style="margin:0;flex:2;min-width:200px">
+        <label>Search</label>
+        <input type="search" name="q" value="{{filters.q}}" placeholder="Title or description…" />
+      </div>
+      <div style="display:flex;gap:0.5rem;align-items:center;padding-bottom:0.05rem">
+        <button type="submit" class="btn btn-primary">Filter</button>
+        {{#filterActive}}<a href="/courses" class="btn btn-outline btn-sm">Clear</a>{{/filterActive}}
+      </div>
+    </div>
+  </form>
+
+  {{#courses}}
+  <div class="cards">
+  {{/courses}}
+  {{^courses}}<p style="color:var(--muted);margin:2rem 0;text-align:center">No courses match your filters.</p>{{/courses}}
+
+  {{#courses}}
+  <article class="card">
+    <div>
+      <div class="card-meta">
+        <span class="badge badge-sage">{{levelLabel}}</span>
+        <span class="badge badge-warn">{{typeLabel}}</span>
+        {{#allowDropIn}}<span class="badge badge-success">Drop-in OK</span>{{/allowDropIn}}
+      </div>
+      <h2 class="card-title">{{title}}</h2>
+      <p class="card-desc">{{description}}</p>
+      <p style="font-size:0.85rem;color:var(--muted)">📅 {{startDate}} – {{endDate}}</p>
+      <p style="font-size:0.85rem;color:var(--muted)">📍 {{location}} &nbsp;·&nbsp; 💷 {{price}}</p>
+    </div>
+    <div class="card-footer">
+      <span style="font-size:0.82rem;color:var(--muted)">{{sessionsCount}} sessions</span>
+      <a href="/courses/{{id}}" class="btn btn-primary btn-sm">View &amp; Book</a>
+    </div>
+  </article>
+  {{/courses}}
+
+  {{#courses}}</div>{{/courses}}
+
+  {{#pagination.hasPrev}}{{#pagination.hasNext}}<nav class="pagination">{{/pagination.hasNext}}{{/pagination.hasPrev}}
+  {{#pagination.hasPrev}}<a href="{{pagination.prevLink}}">← Previous</a>{{/pagination.hasPrev}}
+  {{#pagination.hasPrev}}{{#pagination.hasNext}}<span class="page-info">Page {{pagination.page}} of {{pagination.totalPages}}</span>{{/pagination.hasNext}}{{/pagination.hasPrev}}
+  {{#pagination.hasNext}}<a href="{{pagination.nextLink}}">Next →</a>{{/pagination.hasNext}}
+  {{#pagination.hasPrev}}{{#pagination.hasNext}}</nav>{{/pagination.hasNext}}{{/pagination.hasPrev}}
+</div>
+{{> footer}}
